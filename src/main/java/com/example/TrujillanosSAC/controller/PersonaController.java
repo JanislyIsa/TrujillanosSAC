@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController @Validated @RequestMapping("/api/v1/usuarios/personas")
-@PreAuthorize("@adminAccess.puedeGestionarUsuarios(authentication.name)")
+@PreAuthorize("hasRole('ADMIN')")
 public class PersonaController {
     private final PersonaService service;
     public PersonaController(PersonaService service) { this.service=service; }

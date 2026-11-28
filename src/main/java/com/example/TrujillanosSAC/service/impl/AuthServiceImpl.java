@@ -2,12 +2,14 @@ package com.example.TrujillanosSAC.service.impl;
 
 import com.example.TrujillanosSAC.service.service.AuthService;
 import com.example.TrujillanosSAC.security.JwtService;
+import com.example.TrujillanosSAC.security.AccesoPorCargo;
+import com.example.TrujillanosSAC.security.AccesoPorCargo.Modulo;
 import com.example.TrujillanosSAC.security.PermisosPorRol;
 
-import com.example.TrujillanosSAC.service.service.AdminAccessService;
 import com.example.TrujillanosSAC.model.Persona;
 import com.example.TrujillanosSAC.model.Cliente;
 import com.example.TrujillanosSAC.repository.ClienteRepository;
+import com.example.TrujillanosSAC.repository.EmpleadoRepository;
 import com.example.TrujillanosSAC.repository.UsuarioRepository;
 import com.example.TrujillanosSAC.dto.LoginRequestDTO;
 import com.example.TrujillanosSAC.dto.LoginResponseDTO;
@@ -31,16 +33,16 @@ public class AuthServiceImpl implements AuthService {
     private final JwtService jwtService;
     private final UsuarioRepository usuarios;
     private final ClienteRepository clientes;
-    private final AdminAccessService accesoEmpleado;
+    private final EmpleadoRepository empleados;
 
     public AuthServiceImpl(AuthenticationProvider authenticationProvider, JwtService jwtService,
                            UsuarioRepository usuarios, ClienteRepository clientes,
-                           AdminAccessService accesoEmpleado) {
+                           EmpleadoRepository empleados) {
         this.authenticationProvider = authenticationProvider;
         this.jwtService = jwtService;
         this.usuarios = usuarios;
         this.clientes = clientes;
-        this.accesoEmpleado = accesoEmpleado;
+        this.empleados = empleados;
     }
 
     // Sin @Transactional: la consulta de la persona ya trae todo con "join fetch", y así una clave incorrecta
@@ -68,11 +70,15 @@ public class AuthServiceImpl implements AuthService {
 
         String numeroDocumento = usuario.map(u -> u.getPersona()).map(Persona::getNumDoc).orElse(null);
 
-        // Empleados: cargo y módulos a los que puede entrar (antes lo daba la sesión de inventario).
+        // Empleados: su cargo (tabla CARGOS) decide a qué módulos del panel puede entrar.
         boolean empleado = roles.contains("EMPLEADO");
-        String cargo = empleado ? vacioANull(accesoEmpleado.obtenerCargo(nombreUsuario)) : null;
-        boolean inventario = empleado && accesoEmpleado.puedeAccederA(nombreUsuario, "/admin/inventario");
-        boolean compras = empleado && accesoEmpleado.puedeAccederA(nombreUsuario, "/admin/compras/solicitudes");
+        String cargo = empleado
+                ? usuario.flatMap(u -> empleados.findByIdPersonaConCargo(u.getPersona().getIdPersona()))
+                        .map(e -> vacioANull(e.getCargo().getNombre()))
+                        .orElse(null)
+                : null;
+        boolean inventario = AccesoPorCargo.puedeAcceder(cargo, Modulo.INVENTARIO);
+        boolean compras = AccesoPorCargo.puedeAcceder(cargo, Modulo.COMPRAS);
 
         log.info("Inicio de sesión correcto: usuario={} roles={}", nombreUsuario, roles);
         return new LoginResponseDTO(

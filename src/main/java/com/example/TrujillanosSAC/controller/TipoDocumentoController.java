@@ -11,7 +11,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-@RestController @Validated @RequestMapping("/api/v1/usuarios/tipos-documento") @PreAuthorize("@adminAccess.puedeGestionarUsuarios(authentication.name)")
+@RestController @Validated @RequestMapping("/api/v1/usuarios/tipos-documento") @PreAuthorize("hasRole('ADMIN')")
 public class TipoDocumentoController {
     private final TipoDocumentoService service;
     public TipoDocumentoController(TipoDocumentoService service) { this.service=service; }

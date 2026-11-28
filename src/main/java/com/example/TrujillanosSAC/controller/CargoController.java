@@ -11,7 +11,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-@RestController @Validated @RequestMapping("/api/v1/usuarios/cargos") @PreAuthorize("@adminAccess.puedeGestionarUsuarios(authentication.name)")
+@RestController @Validated @RequestMapping("/api/v1/usuarios/cargos") @PreAuthorize("hasRole('ADMIN')")
 public class CargoController {
     private final CargoService service;
     public CargoController(CargoService service) { this.service=service; }
