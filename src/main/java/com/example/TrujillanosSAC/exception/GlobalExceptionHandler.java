@@ -1,6 +1,5 @@
 package com.example.TrujillanosSAC.exception;
 
-import com.example.TrujillanosSAC.exception.dto.ErrorResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.core.Ordered;

@@ -1,5 +1,7 @@
 package com.example.TrujillanosSAC;
 
+import com.example.TrujillanosSAC.repository.DetalleOrdenCompraRepository;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +18,7 @@ class TrujillanosSacApplicationTests {
 	@Test
 	void contextLoads() {
 		assertThat(context.getBean("comprasDetalleOrdenCompraRepository"))
-				.isInstanceOf(com.example.TrujillanosSAC.compras.repository.DetalleOrdenCompraRepository.class);
+				.isInstanceOf(com.example.TrujillanosSAC.repository.DetalleOrdenCompraRepository.class);
 	}
 
 }

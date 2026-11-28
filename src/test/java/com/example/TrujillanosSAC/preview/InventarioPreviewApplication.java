@@ -1,11 +1,22 @@
 package com.example.TrujillanosSAC.preview;
 
+import com.example.TrujillanosSAC.model.Almacen;
+import com.example.TrujillanosSAC.model.Cargo;
+import com.example.TrujillanosSAC.model.Categoria;
+import com.example.TrujillanosSAC.model.Empleado;
+import com.example.TrujillanosSAC.model.EstadoSolicitudCompra;
+import com.example.TrujillanosSAC.model.Persona;
+import com.example.TrujillanosSAC.model.PresentacionProducto;
+import com.example.TrujillanosSAC.model.Proveedor;
+import com.example.TrujillanosSAC.model.Rol;
+import com.example.TrujillanosSAC.model.TipoDocumento;
+import com.example.TrujillanosSAC.model.UnidadMedida;
+import com.example.TrujillanosSAC.model.Usuario;
+
 import com.example.TrujillanosSAC.TrujillanosSacApplication;
-import com.example.TrujillanosSAC.usuarios.model.*;
-import com.example.TrujillanosSAC.inventario.dto.request.InsumoRequest;
-import com.example.TrujillanosSAC.inventario.dto.request.ProductoRequest;
-import com.example.TrujillanosSAC.inventario.model.*;
-import com.example.TrujillanosSAC.inventario.service.service.CatalogoInventarioService;
+import com.example.TrujillanosSAC.dto.InsumoRequest;
+import com.example.TrujillanosSAC.dto.ProductoRequest;
+import com.example.TrujillanosSAC.service.service.CatalogoInventarioService;
 import jakarta.persistence.EntityManager;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.builder.SpringApplicationBuilder;
@@ -18,8 +29,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Stream;
-import com.example.TrujillanosSAC.usuarios.model.*;
-
 /** Vista previa aislada: solo está en el classpath de pruebas; nunca en el JAR de producción. */
 public class InventarioPreviewApplication {
     public static void main(String[] args) {
