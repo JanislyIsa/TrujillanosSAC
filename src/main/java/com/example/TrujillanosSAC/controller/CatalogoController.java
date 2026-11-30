@@ -38,8 +38,7 @@ public abstract class CatalogoController<E extends Catalogo> {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('EMPLEADO')")
-    public CatalogoResponseDTO actualizar(@PathVariable("id") @Positive Long id,
-                                          @Valid @RequestBody CatalogoRequestDTO request) {
+    public CatalogoResponseDTO actualizar(@PathVariable("id") @Positive Long id, @Valid @RequestBody CatalogoRequestDTO request) {
         return service.actualizar(id, request);
     }
 }

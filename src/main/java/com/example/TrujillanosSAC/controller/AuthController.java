@@ -53,7 +53,9 @@ public class AuthController {
         return authService.login(request);
     }
 
-    /** Registro público de un cliente. Responde igual que el login: el cliente queda con la sesión iniciada. */
+    /**
+     * Registro público de un cliente. Responde igual que el login: el cliente queda con la sesión iniciada.
+     */
     @PostMapping("/registro")
     @ResponseStatus(HttpStatus.CREATED)
     public LoginResponseDTO registro(@Valid @RequestBody RegistroClienteRequestDTO request) {
@@ -61,21 +63,27 @@ public class AuthController {
         return authService.login(new LoginRequestDTO(request.username().trim(), request.password()));
     }
 
-    /** Pide el enlace para restablecer la contraseña. Responde siempre igual, exista o no el correo. */
+    /**
+     * Pide el enlace para restablecer la contraseña. Responde siempre igual, exista o no el correo.
+     */
     @PostMapping("/olvide-clave")
     public MensajeResponseDTO olvideClave(@Valid @RequestBody OlvideClaveRequestDTO request) {
         claveService.solicitarRestablecimiento(request.correo());
         return new MensajeResponseDTO(MENSAJE_OLVIDE_CLAVE);
     }
 
-    /** Cambia la contraseña con el token del enlace enviado por correo. */
+    /**
+     * Cambia la contraseña con el token del enlace enviado por correo.
+     */
     @PostMapping("/restablecer-clave")
     public MensajeResponseDTO restablecerClave(@Valid @RequestBody RestablecerClaveRequestDTO request) {
         claveService.restablecer(request.token(), request.nuevaClave());
         return new MensajeResponseDTO("Tu contraseña se actualizó. Ya puedes iniciar sesión.");
     }
 
-    /** Cambio de contraseña desde "Mi cuenta" (requiere token JWT). */
+    /**
+     * Cambio de contraseña desde "Mi cuenta" (requiere token JWT).
+     */
     @PostMapping("/cambiar-clave")
     public MensajeResponseDTO cambiarClave(@Valid @RequestBody CambiarClaveRequestDTO request,
                                            Authentication autenticacion) {
@@ -83,7 +91,9 @@ public class AuthController {
         return new MensajeResponseDTO("Tu contraseña se actualizó.");
     }
 
-    /** Usuario inexistente o contraseña incorrecta: el mismo mensaje en ambos casos, para no revelar cuál fue. */
+    /**
+     * Usuario inexistente o contraseña incorrecta: el mismo mensaje en ambos casos, para no revelar cuál fue.
+     */
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ErrorResponseDTO> credencialesInvalidas(AuthenticationException ex, HttpServletRequest request) {
         log.info("Inicio de sesión fallido: {}", ex.getClass().getSimpleName());
